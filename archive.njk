@@ -1,12 +1,16 @@
 ---
 layout: layouts/home.njk
 permalink: /posts/
+title: Archive
 eleventyNavigation:
   key: Archive
   order: 2
 ---
 
-<h1>Archive</h1>
+<div class="section-heading">
+  <h1>{{ title }}</h1>
+  <a href="/tags/">Browse by tag</a>
+</div>
 
 {% set postslist = collections.posts %}
 {% include "postslist.njk" %}

@@ -2,14 +2,38 @@
 layout: layouts/base.njk
 templateClass: tmpl-post
 ---
-<h1>{{ title }}</h1>
+{% set isPost = tags and 'posts' in tags %}
+<article>
+  <header class="article-header">
+    {% if isPost %}
+      <a class="section-back" href="/posts/">All writing</a>
+      <time datetime="{{ page.date | htmlDateString }}">{{ page.date | readableDate }}</time>
+    {% endif %}
+    <h1>{{ title }}</h1>
+    {% if isPost and description %}<p class="article-description">{{ description }}</p>{% endif %}
+  </header>
 
-{{ content | safe }}
+  <div class="prose">
+    {{ content | safe }}
+  </div>
 
-<hr>
-<ul>
-  {%- set nextPost = collections.posts | getNextCollectionItem(page) %}
-  {%- if nextPost %}<li>Next: <a href="{{ nextPost.url | url }}">{{ nextPost.data.title }}</a></li>{% endif %}
-  {%- set previousPost = collections.posts | getPreviousCollectionItem(page) %}
-  {%- if previousPost %}<li>Previous: <a href="{{ previousPost.url | url }}">{{ previousPost.data.title }}</a></li>{% endif %}
-</ul>
+  {% if isPost %}
+    <footer class="article-footer">
+      <ul class="tag-list" role="list" aria-label="Tags">
+        {% for tag in tags %}
+          {%- if tag in collections.tagList -%}
+            <li><a class="post-tag" href="/tags/{{ tag | urlencode }}/">{{ tag | replace('-', ' ') }}</a></li>
+          {%- endif -%}
+        {% endfor %}
+      </ul>
+      {%- set previousPost = collections.posts | getPreviousCollectionItem(page) %}
+      {%- set nextPost = collections.posts | getNextCollectionItem(page) %}
+      {% if previousPost or nextPost %}
+        <nav class="article-neighbors" aria-label="Other posts">
+          {% if previousPost %}<p>Previous post <a href="{{ previousPost.url }}" rel="prev">{{ previousPost.data.title }}</a></p>{% endif %}
+          {% if nextPost %}<p>Next post <a href="{{ nextPost.url }}" rel="next">{{ nextPost.data.title }}</a></p>{% endif %}
+        </nav>
+      {% endif %}
+    </footer>
+  {% endif %}
+</article>

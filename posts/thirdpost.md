@@ -1,6 +1,6 @@
 ---
 title: Conventional comments in code reviews
-description: This is a post on clarifying intentions in code review comments by using conventional comments
+description: How a short label can tell the author what you mean and whether a change is required.
 date: 2021-08-08
 tags:
   - Git

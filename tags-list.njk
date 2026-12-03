@@ -1,10 +1,13 @@
 ---
 permalink: /tags/
 layout: layouts/home.njk
+title: Tags
 ---
-<h1>Tags</h1>
+<a class="section-back" href="/posts/">Archive</a>
+<h1>{{ title }}</h1>
 
-{% for tag in collections.tagList %}
-  {% set tagUrl %}/tags/{{ tag }}/{% endset %}
-  <a href="{{ tagUrl | url }}" class="post-tag">{{ tag }}</a>
+<ul class="tag-list" role="list">
+{% for tag in collections.tagList | sort %}
+  <li><a class="post-tag" href="/tags/{{ tag | urlencode }}/">{{ tag | replace('-', ' ') }}</a></li>
 {% endfor %}
+</ul>

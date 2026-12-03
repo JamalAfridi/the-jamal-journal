@@ -1,15 +1,19 @@
 ---
-layout: layouts/home.njk
-eleventyNavigation:
-  key: Home
-  order: 1
+layout: layouts/base.njk
+templateClass: home-page
 ---
 
-{% set maxPosts = collections.posts.length | min(3) %}
-<h1>Latest {% if maxPosts == 1 %}Post{% else %}{{ maxPosts }} Posts{% endif %}</h1>
+<section class="masthead" aria-labelledby="journal-title">
+  <h1 id="journal-title">The Jamal <em>Journal</em></h1>
+  <p>I'm Jamal, a software engineer. I write about building software and what I learn along the way.</p>
+  <img class="portrait masthead-portrait" src="/img/me.jpg" width="640" height="640" alt="Jamal Afridi">
+</section>
 
-{% set postslist = collections.posts | head(-3) %}
-{% set postslistCounter = collections.posts | length %}
-{% include "postslist.njk" %}
-
-<p>More posts can be found in <a href="{{ '/posts/' | url }}">the archive</a>.</p>
+<section aria-labelledby="latest-writing">
+  <div class="section-heading">
+    <h2 id="latest-writing">Latest writing</h2>
+    <a href="/posts/">View archive</a>
+  </div>
+  {% set postslist = collections.posts | head(-3) %}
+  {% include "postslist.njk" %}
+</section>

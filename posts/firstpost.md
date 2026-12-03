@@ -1,6 +1,6 @@
 ---
 title: Removing dependencies with the Publish-Subscribe pattern
-description: This is a post on Publish-Subscribe pattern in a rails application
+description: How we used publish-subscribe to untangle a Rails model at Hiring Hub.
 date: 2020-12-17
 tags:
   - Ruby

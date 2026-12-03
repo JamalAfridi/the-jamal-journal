@@ -1,6 +1,6 @@
 ---
 title: Building an analytics dashboard with RESTful Resources and Graph APIs
-description: This is a post on using REST Apis to build an analytics dashboard
+description: How we built an employer analytics dashboard with Rails, Graphiti and React.
 date: 2020-05-27
 tags:
   - Ruby

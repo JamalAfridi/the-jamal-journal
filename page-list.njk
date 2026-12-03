@@ -5,11 +5,16 @@ pagination:
   alias: entries
 layout: layouts/home.njk
 permalink: /page-list/{% if pagination.pageNumber > 0 %}{{ pagination.pageNumber }}/{% endif %}
+title: All pages
 ---
-<table>
+<h1>{{ title }}</h1>
+
+<table class="page-index">
   <thead>
-    <th>URL</th>
-    <th>Page Title</th>
+    <tr>
+      <th scope="col">URL</th>
+      <th scope="col">Page title</th>
+    </tr>
   </thead>
   <tbody>
 {%- for entry in entries %}
