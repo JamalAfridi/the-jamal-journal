@@ -7,7 +7,7 @@ eleventyExcludeFromCollections: true
   "version": "https://jsonfeed.org/version/1",
   "title": "{{ metadata.title }}",
   "home_page_url": "{{ metadata.url }}",
-  "feed_url": "{{ metadata.jsonfeed.url }}",
+  "feed_url": {{ metadata.jsonfeed.path | url | absoluteUrl(metadata.url) | dump | safe }},
   "description": "{{ metadata.description }}",
   "author": {
     "name": "{{ metadata.author.name }}",

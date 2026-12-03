@@ -9,8 +9,7 @@
     "id": "https://example.com/"
   },
   "jsonfeed": {
-    "path": "/feed/feed.json",
-    "url": "https://example.com/feed/feed.json"
+    "path": "/feed/feed.json"
   },
   "author": {
     "name": "Jamal Afridi",
