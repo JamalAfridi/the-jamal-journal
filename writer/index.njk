@@ -1,0 +1,90 @@
+---
+permalink: /write/
+eleventyExcludeFromCollections: true
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https:; connect-src 'self'; base-uri 'none'; form-action 'self'">
+  <title>Write | The Jamal Journal</title>
+  <link rel="stylesheet" href="/css/index.css">
+  <link rel="stylesheet" href="/write/editor.css">
+  <script src="/write/markdown-it.min.js" defer></script>
+  <script src="/write/editor.js" defer></script>
+</head>
+<body>
+  <header class="desk-header">
+    <div class="desk-shell desk-bar">
+      <a class="site-name" href="/">The Jamal Journal</a>
+      <div class="desk-actions">
+        <span id="preview-label" hidden>Local preview</span>
+        <button type="button" class="quiet-button" id="account" hidden>Sign in</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="writer-workspace" class="desk-shell desk-grid" hidden>
+    <section class="writing" aria-label="Post editor">
+      <div class="writing-toolbar">
+        <div class="save-state">
+          <span id="save-status" role="status"></span>
+          <a id="post-link" hidden>Open post</a>
+        </div>
+        <div class="desk-actions">
+          <button type="button" class="quiet-button" id="toggle-preview" aria-pressed="false">Preview</button>
+          <button type="button" class="solid-button" id="publish">Publish</button>
+        </div>
+      </div>
+      <label class="sr-only" for="post-title">Post title</label>
+      <input id="post-title" class="post-title-input" maxlength="240" placeholder="Title" autocomplete="off">
+      <label class="sr-only" for="post-body">Post body</label>
+      <textarea id="post-body" maxlength="250000" placeholder="Start writing…"></textarea>
+      <article class="prose writing-preview" id="rendered-post" hidden></article>
+      <noscript>Enable JavaScript to open the editor.</noscript>
+    </section>
+
+    <aside class="drafts" aria-labelledby="drafts-title">
+      <div class="drafts-heading">
+        <h1 id="drafts-title">Drafts</h1>
+        <button type="button" class="quiet-button" id="new-draft">New draft</button>
+      </div>
+      <ul id="draft-list" role="list"></ul>
+    </aside>
+  </main>
+
+  <section id="writer-access" class="desk-shell writer-access" aria-labelledby="access-heading">
+    <h1 id="access-heading">Journal editor</h1>
+    <p id="access-status" role="status">Checking sign-in…</p>
+    <button type="button" id="open-login" class="solid-button" hidden>Sign in</button>
+    <noscript>Enable JavaScript to sign in.</noscript>
+  </section>
+
+  <dialog id="publish-dialog" aria-labelledby="publish-heading">
+    <h2 id="publish-heading">Publish this post?</h2>
+    <p id="publish-title"></p>
+    <form method="dialog" class="dialog-actions">
+      <button value="cancel" class="quiet-button" autofocus>Keep editing</button>
+      <button value="publish" class="solid-button" id="confirm-publish">Publish post</button>
+    </form>
+  </dialog>
+
+  <dialog id="account-dialog" aria-labelledby="account-heading">
+    <form id="sign-in-form">
+      <h2 id="account-heading">Sign in</h2>
+      <label id="email-label" for="writer-email">Email</label>
+      <input type="email" id="writer-email" autocomplete="username" required>
+      <label for="writer-password">Password</label>
+      <input type="password" id="writer-password" autocomplete="current-password" required>
+      <p id="account-status" role="status"></p>
+      <div class="dialog-actions">
+        <button type="button" id="cancel-login" class="quiet-button">Cancel</button>
+        <button type="submit" id="login-submit" class="solid-button">Sign in</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

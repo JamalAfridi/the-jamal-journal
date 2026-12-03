@@ -3,6 +3,12 @@ layout: layouts/base.njk
 templateClass: home-page
 ---
 
+<script>
+  if (new URLSearchParams(location.hash.slice(1)).has("invite_token")) {
+    location.replace(new URL("./write/" + location.hash, location.href));
+  }
+</script>
+
 <section class="masthead" aria-labelledby="journal-title">
   <h1 id="journal-title">The Jamal <em>Journal</em></h1>
   <p>I'm Jamal, a software engineer. I write about building software and what I learn along the way.</p>

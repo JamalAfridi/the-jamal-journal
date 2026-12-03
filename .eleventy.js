@@ -67,6 +67,11 @@ module.exports = function(eleventyConfig) {
 
   eleventyConfig.addPassthroughCopy("img");
   eleventyConfig.addPassthroughCopy("css");
+  eleventyConfig.addPassthroughCopy({
+    "writer/editor.css": "write/editor.css",
+    "writer/editor.js": "write/editor.js",
+    "node_modules/markdown-it/dist/markdown-it.min.js": "write/markdown-it.min.js"
+  });
 
   /* Markdown Overrides */
   let markdownLibrary = markdownIt({

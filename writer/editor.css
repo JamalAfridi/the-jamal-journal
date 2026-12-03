@@ -1,0 +1,285 @@
+.desk-shell {
+  width: min(76rem, calc(100% - 3rem));
+  margin-inline: auto;
+}
+
+.desk-header {
+  border-bottom: 1px solid var(--rule);
+}
+
+.desk-bar,
+.desk-actions,
+.drafts-heading,
+.writing-toolbar,
+.dialog-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.desk-bar,
+.drafts-heading,
+.writing-toolbar {
+  justify-content: space-between;
+}
+
+.desk-bar {
+  min-height: 4.5rem;
+}
+
+#preview-label,
+.save-state {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.save-state {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+#post-link {
+  display: block;
+  margin-top: 0.2rem;
+}
+
+.desk-grid {
+  display: grid;
+  grid-template: "drafts writing" / minmax(11rem, 15rem) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  padding-top: 2rem;
+}
+
+.drafts {
+  grid-area: drafts;
+}
+
+.drafts h1 {
+  margin: 0;
+  font-size: 1.6rem;
+  letter-spacing: -0.025em;
+}
+
+.drafts-heading {
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+#draft-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#draft-list button {
+  width: 100%;
+  padding: 0.8rem 0.55rem;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  background: transparent;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+
+#draft-list button[aria-current="true"],
+#draft-list button:hover {
+  color: var(--accent);
+  background: var(--wash);
+}
+
+.writing {
+  grid-area: writing;
+  min-width: 0;
+  min-height: 65vh;
+}
+
+.writer-access {
+  max-width: 34rem;
+  padding-top: clamp(3rem, 10vw, 7rem);
+}
+
+.writer-access h1 {
+  margin: 0;
+}
+
+.writer-access p {
+  color: var(--muted);
+}
+
+.writing-toolbar {
+  min-height: 2.5rem;
+  margin-bottom: clamp(1.25rem, 4vw, 2.75rem);
+}
+
+.writing-toolbar .desk-actions {
+  flex: none;
+}
+
+.post-title-input,
+#post-body {
+  display: block;
+  width: 100%;
+  padding: 0.2rem 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+}
+
+.post-title-input {
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--rule);
+  font: 500 clamp(2.25rem, 6vw, 4rem)/1 var(--serif);
+  letter-spacing: -0.04em;
+}
+
+#post-body {
+  min-height: 42vh;
+  resize: vertical;
+  font: 400 clamp(1.125rem, 2.2vw, 1.375rem)/1.65 var(--serif);
+}
+
+.post-title-input:focus,
+#post-body:focus {
+  outline: none;
+}
+
+.post-title-input:focus-visible {
+  border-bottom-color: var(--accent);
+}
+
+#post-body:focus-visible {
+  box-shadow: -2px 0 var(--rule);
+  padding-left: 0.45rem;
+}
+
+.post-title-input::placeholder,
+#post-body::placeholder {
+  color: var(--muted);
+}
+
+.writing-preview {
+  max-width: 44rem;
+}
+
+button {
+  color: inherit;
+  font: 500 0.875rem/1.2 var(--sans);
+  cursor: pointer;
+}
+
+button:focus-visible,
+dialog input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.quiet-button,
+.solid-button {
+  min-height: 2.5rem;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.25rem;
+  background: transparent;
+}
+
+.quiet-button:hover,
+.quiet-button[aria-pressed="true"] {
+  background: var(--wash);
+}
+
+.solid-button {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: white;
+}
+
+.solid-button:hover {
+  filter: brightness(0.9);
+}
+
+dialog {
+  width: min(26rem, calc(100% - 2rem));
+  padding: 1.5rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.45rem;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+dialog::backdrop {
+  background: rgb(41 36 31 / 32%);
+}
+
+dialog h2 {
+  margin: 0 0 0.8rem;
+  font-size: 2rem;
+}
+
+dialog p {
+  overflow-wrap: anywhere;
+}
+
+dialog label,
+dialog input {
+  display: block;
+  width: 100%;
+}
+
+dialog label {
+  margin-top: 0.85rem;
+  font-size: 0.875rem;
+}
+
+dialog input {
+  min-height: 2.5rem;
+  margin-top: 0.3rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.25rem;
+  padding: 0.5rem;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+
+.dialog-actions {
+  margin-top: 1.25rem;
+  justify-content: flex-end;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 43rem) {
+  .desk-shell {
+    width: calc(100% - 2rem);
+  }
+
+  .desk-grid {
+    grid-template: "writing" "drafts" / minmax(0, 1fr);
+    padding-top: 1rem;
+  }
+
+  .writing {
+    min-height: 0;
+  }
+
+  #post-body {
+    min-height: 46vh;
+  }
+}
