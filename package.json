@@ -30,7 +30,7 @@
     "@11ty/eleventy-plugin-rss": "^3.1.0",
     "@11ty/eleventy-plugin-syntaxhighlight": "^5.0.2",
     "luxon": "^1.21.3",
-    "markdown-it": "^13.0.1",
+    "markdown-it": "^15.0.3",
     "markdown-it-anchor": "^5.2.5"
   },
   "dependencies": {
