@@ -283,3 +283,9 @@ dialog input {
     min-height: 46vh;
   }
 }
+
+@media (max-width: 30rem) {
+  .writing-toolbar {
+    flex-wrap: wrap;
+  }
+}

@@ -35,6 +35,7 @@ eleventyExcludeFromCollections: true
           <a id="post-link" hidden>Open post</a>
         </div>
         <div class="desk-actions">
+          <button type="button" class="quiet-button" id="delete-draft" hidden>Delete draft</button>
           <button type="button" class="quiet-button" id="toggle-preview" aria-pressed="false">Preview</button>
           <button type="button" class="solid-button" id="publish">Publish</button>
         </div>
@@ -69,6 +70,16 @@ eleventyExcludeFromCollections: true
     <form method="dialog" class="dialog-actions">
       <button value="cancel" class="quiet-button" autofocus>Keep editing</button>
       <button value="publish" class="solid-button" id="confirm-publish">Publish post</button>
+    </form>
+  </dialog>
+
+  <dialog id="delete-dialog" aria-labelledby="delete-heading" aria-describedby="delete-title delete-note">
+    <h2 id="delete-heading">Delete this draft?</h2>
+    <p id="delete-title"></p>
+    <p id="delete-note">This draft cannot be recovered.</p>
+    <form method="dialog" class="dialog-actions">
+      <button value="cancel" class="quiet-button" autofocus>Keep draft</button>
+      <button value="delete" class="solid-button">Delete permanently</button>
     </form>
   </dialog>
 

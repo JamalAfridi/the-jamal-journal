@@ -51,12 +51,31 @@ export async function handleDrafts(request, { store, publish, preview = false })
   if (request.method === "GET" && !id) {
     const { blobs } = await store.list();
     const entries = await Promise.all(blobs.map(({ key }) => store.getWithMetadata(key, { type: "json" })));
-    const drafts = entries.filter(Boolean).map(asDraft).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+    const drafts = entries.filter(entry => entry && !entry.data.deleted).map(asDraft)
+      .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
     return json({ drafts, preview });
   }
 
   if (!sameOrigin(request)) return json({ message: "Open the editor on the journal to make changes." }, 403);
   if (!draftIdPattern.test(id ?? "")) return json({ message: "Choose a draft first." }, 400);
+
+  if (request.method === "DELETE") {
+    const input = await readJSON(request);
+    if (input?.revision !== null && typeof input?.revision !== "string") {
+      return json({ message: "Open the draft again before deleting it." }, 400);
+    }
+
+    const entry = await store.getWithMetadata(id, { type: "json" });
+    if (entry?.data.deleted) return json({});
+    if (entry?.data.publication) return json({ message: "This draft is already in publication." }, 409);
+
+    const changed = () => json({ message: "This draft changed in another tab. Delete it from the tab with the latest version." }, 409);
+    if (entry && input.revision !== entry.etag) return changed();
+    const condition = entry ? { onlyIfMatch: entry.etag } : { onlyIfNew: true };
+    // Replace the content atomically so an older save or publish cannot restore it.
+    const removed = await store.setJSON(id, { deleted: true }, condition);
+    return removed.modified ? json({}) : changed();
+  }
 
   if (request.method === "PUT") {
     const input = await readJSON(request);
@@ -67,6 +86,7 @@ export async function handleDrafts(request, { store, publish, preview = false })
     }
 
     const entry = await store.getWithMetadata(id, { type: "json" });
+    if (entry?.data.deleted) return json({ message: "This draft was deleted. Your edits are still in this browser." }, 409);
     if (entry?.data.publication) return json({ message: "This draft is already in publication." }, 409);
 
     const data = { id, title: input.title, body: input.body, updatedAt: new Date().toISOString() };
@@ -79,7 +99,7 @@ export async function handleDrafts(request, { store, publish, preview = false })
   if (request.method !== "POST" || action !== "publish") return json({ message: "Unknown editor action." }, 405);
 
   const entry = await store.getWithMetadata(id, { type: "json" });
-  if (!entry) return json({ message: "Save the draft before publishing." }, 404);
+  if (!entry || entry.data.deleted) return json({ message: "Save the draft before publishing." }, 404);
 
   const draft = entry.data;
   if (draft.publication?.url) return json(asDraft(entry));
