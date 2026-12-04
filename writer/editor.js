@@ -2,8 +2,10 @@ const el = id => document.getElementById(id);
 const title = el("post-title");
 const body = el("post-body");
 const status = el("save-status");
+const deleteButton = el("delete-draft");
 const publishButton = el("publish");
 const accountButton = el("account");
+const deleteDialog = el("delete-dialog");
 const publishDialog = el("publish-dialog");
 const accountDialog = el("account-dialog");
 const previewButton = el("toggle-preview");
@@ -18,6 +20,7 @@ let online = false;
 let localPreview = false;
 let reading = false;
 let publishing = false;
+let deleting = false;
 let inviteToken = new URLSearchParams(location.hash.slice(1)).get("invite_token");
 
 function statusFor(draft, message) {
@@ -65,16 +68,19 @@ async function request(action, { method = "GET", id, data } = {}) {
   return result;
 }
 
+function draftLabel(draft) {
+  return (draft.title.trim() || draft.body.trim().split("\n")[0] || "Untitled draft").slice(0, 80);
+}
+
 function drawDrafts() {
   const list = el("draft-list");
-  const firstLine = draft => (draft.title.trim() || draft.body.trim().split("\n")[0] || "Untitled draft").slice(0, 80);
   const ordered = [...drafts.values()].filter(draft => !draft.publication?.url)
     .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
   list.replaceChildren(...ordered.map(draft => {
     const item = document.createElement("li");
     const button = document.createElement("button");
     button.type = "button";
-    button.textContent = firstLine(draft);
+    button.textContent = draftLabel(draft);
     if (draft === active) button.setAttribute("aria-current", "true");
     button.addEventListener("click", () => showDraft(draft));
     item.append(button);
@@ -83,14 +89,18 @@ function drawDrafts() {
 }
 
 function drawControls() {
+  const busy = publishing || deleting;
   el("writer-workspace").hidden = !online;
   el("writer-access").hidden = online;
-  title.readOnly = body.readOnly = publishing || Boolean(active.publication);
-  publishButton.disabled = publishing || Boolean(active.publication?.url);
+  title.readOnly = body.readOnly = busy || Boolean(active.publication);
+  deleteButton.hidden = Boolean(active.publication) || !drafts.has(active.id);
+  deleteButton.disabled = busy;
+  publishButton.disabled = busy || Boolean(active.publication?.url);
   publishButton.textContent = active.publication && !active.publication.url ? "Retry publish" : "Publish";
   postLink.hidden = !active.publication?.url || (!localPreview && !active.live);
   if (!postLink.hidden) postLink.href = active.publication.url;
   accountButton.hidden = !online || localPreview;
+  accountButton.disabled = deleting;
   accountButton.textContent = "Sign out";
   el("preview-label").hidden = !localPreview;
 }
@@ -101,7 +111,7 @@ function showSignIn(message, available = true) {
 }
 
 function showDraft(draft) {
-  if (publishing) return;
+  if (publishing || deleting) return;
   if (active && active !== draft) void sync(active);
   active = draft;
   sessionStorage.setItem("journal-open-draft", draft.id);
@@ -137,7 +147,7 @@ function showPreview(next) {
 
 async function sync(draft) {
   if (!draft.dirty) return true;
-  if (!online) return false;
+  if (!online || (deleting && draft === active)) return false;
   clearTimeout(draft.timer);
 
   if (draft.saving) {
@@ -174,6 +184,7 @@ function onEdit() {
   active.updatedAt = new Date().toISOString();
   active.dirty = true;
   drafts.set(active.id, active);
+  deleteButton.hidden = false;
   const saved = saveRecovery();
   statusFor(active, online ? "Saving…" : saved ? "Saved on this device" : "Draft could not be saved on this device.");
   drawDrafts();
@@ -252,6 +263,34 @@ async function publishDraft() {
   }
 }
 
+async function deleteDraft() {
+  const draft = active;
+  deleting = true;
+  clearTimeout(draft.timer);
+  drawControls();
+  try {
+    await draft.saving;
+    statusFor(draft, "Deleting…");
+    await request(null, { method: "DELETE", id: draft.id, data: { revision: draft.revision } });
+    draft.dirty = false;
+    drafts.delete(draft.id);
+    saveRecovery();
+  } catch (error) {
+    if (error.status === 401) {
+      online = false;
+      showSignIn("Sign in again to open the editor.");
+    }
+    statusFor(draft, error.message);
+    return;
+  } finally {
+    deleting = false;
+    drawControls();
+  }
+
+  newDraft();
+  statusFor(active, "Draft deleted");
+}
+
 function openSignIn() {
   el("account-heading").textContent = inviteToken ? "Set your password" : "Sign in";
   el("login-submit").textContent = inviteToken ? "Accept invitation" : "Sign in";
@@ -304,6 +343,14 @@ el("new-draft").addEventListener("click", newDraft);
 title.addEventListener("input", onEdit);
 body.addEventListener("input", onEdit);
 previewButton.addEventListener("click", () => showPreview(!reading));
+deleteButton.addEventListener("click", () => {
+  el("delete-title").textContent = active.title.trim() || draftLabel(active);
+  deleteDialog.returnValue = "";
+  deleteDialog.showModal();
+});
+deleteDialog.addEventListener("close", () => {
+  if (deleteDialog.returnValue === "delete") void deleteDraft();
+});
 publishButton.addEventListener("click", () => {
   if (!active.title.trim() || !active.body.trim()) {
     showPreview(false);
